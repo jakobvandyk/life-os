@@ -1,3 +1,4 @@
+import { isCronRequest, isOwner } from "@/lib/owner";
 import { createClient } from "@/lib/supabase-server";
 import { getServiceClient } from "@/lib/supabase-service";
 
@@ -10,8 +11,7 @@ function toTimeStr(d: Date): string {
 }
 
 async function getUserId(request: Request): Promise<string | null> {
-  const cronSecret = request.headers.get("x-cron-secret");
-  if (cronSecret && cronSecret === process.env.CRON_SECRET) {
+  if (isCronRequest(request)) {
     return process.env.HEALTH_USER_ID || null;
   }
 
@@ -19,7 +19,7 @@ async function getUserId(request: Request): Promise<string | null> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  return user?.id || null;
+  return user && isOwner(user.id) ? user.id : null;
 }
 
 export async function GET(request: Request) {

@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { isOwner } from "./lib/owner"
 
 export async function proxy(request: NextRequest) {
   // Skip API routes — they handle their own auth (webhooks, crons)
@@ -41,7 +42,7 @@ export async function proxy(request: NextRequest) {
 
   const isLoginPage = request.nextUrl.pathname === '/login'
 
-  if (!user && !isLoginPage) {
+  if ((!user || !isOwner(user.id)) && !isLoginPage) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     return NextResponse.redirect(url)

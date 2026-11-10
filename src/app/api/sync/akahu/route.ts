@@ -1,18 +1,18 @@
+import { isCronRequest, isOwner } from "@/lib/owner";
 import { getServiceClient } from "@/lib/supabase-service";
 import { createClient } from "@/lib/supabase-server";
 
 const AKAHU_BASE = "https://api.akahu.io/v1";
 
 async function getUserId(request: Request): Promise<string | null> {
-  const cronSecret = request.headers.get("x-cron-secret");
-  if (cronSecret && cronSecret === process.env.CRON_SECRET) {
+  if (isCronRequest(request)) {
     return process.env.HEALTH_USER_ID || null;
   }
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  return user?.id || null;
+  return user && isOwner(user.id) ? user.id : null;
 }
 
 function akahuHeaders() {

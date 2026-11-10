@@ -1,3 +1,4 @@
+import { isCronRequest } from "@/lib/owner";
 /**
  * Kubios Cloud Sync — SCAFFOLD ONLY
  * Requires paid Kubios Cloud subscription for API access.
@@ -24,8 +25,7 @@
 // HEALTH_USER_ID is reused for the single-user system.
 
 export async function GET(request: Request) {
-  const cronSecret = request.headers.get("x-cron-secret");
-  if (!cronSecret || cronSecret !== process.env.CRON_SECRET) {
+  if (!isCronRequest(request)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 

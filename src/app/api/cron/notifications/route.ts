@@ -1,4 +1,5 @@
 import { getServiceClient } from "@/lib/supabase-service";
+import { isCronRequest } from "@/lib/owner";
 import { type NotificationPreferences, type NotificationRule } from "@/lib/notifications/types";
 import { evaluateRules, isInQuietHours } from "@/lib/notifications/evaluate";
 import { dispatch } from "@/lib/notifications/channels";
@@ -6,8 +7,7 @@ import { dispatch } from "@/lib/notifications/channels";
 type DispatchDb = Parameters<typeof dispatch>[0];
 
 export async function GET(request: Request) {
-  const authHeader = request.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isCronRequest(request)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 

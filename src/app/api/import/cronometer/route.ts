@@ -1,3 +1,4 @@
+import { isOwner } from "@/lib/owner";
 import { createClient } from "@/lib/supabase-server";
 
 function parseCSV(text: string): Record<string, string>[] {
@@ -184,7 +185,7 @@ export async function POST(request: Request) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) {
+  if (!user || !isOwner(user.id)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 

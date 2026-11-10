@@ -1,3 +1,4 @@
+import { isOwner } from "@/lib/owner";
 import { createClient } from "@/lib/supabase-server";
 import { createHash } from "crypto";
 
@@ -69,7 +70,7 @@ export async function POST(request: Request) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) {
+  if (!user || !isOwner(user.id)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 

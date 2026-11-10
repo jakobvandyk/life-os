@@ -241,7 +241,7 @@ export default function SettingsPage() {
   const generatePairingCode = async () => {
     if (!notifPrefs) return;
     setGeneratingCode(true);
-    const code = "LOS-" + Math.random().toString(36).substring(2, 6);
+    const code = "LOS-" + crypto.randomUUID().slice(0, 8);
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
     await supabase.from("telegram_pairing_codes").delete().eq("user_id", notifPrefs.user_id);
     await supabase.from("telegram_pairing_codes").insert({

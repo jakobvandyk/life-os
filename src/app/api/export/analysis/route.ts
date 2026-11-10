@@ -1,3 +1,4 @@
+import { isOwner } from "@/lib/owner";
 import { createClient } from "@/lib/supabase-server";
 import { NextRequest } from "next/server";
 
@@ -7,7 +8,7 @@ export async function GET(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) {
+  if (!user || !isOwner(user.id)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
