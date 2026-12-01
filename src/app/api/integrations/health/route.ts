@@ -37,7 +37,17 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const { date, hrv, hrv_rmssd, readiness, mindfulness_minutes, sleep_hours, sleep_score, weight, shin_pain, waist_cm, pns_index, sns_index, stress_index, kubios_readiness, mean_hr, body_fat_pct, steps, active_calories, resting_hr, vo2_max } = body;
+  const { date } = body;
+  // Shortcuts sends "" (or "93.6 kg") when a metric has no sample; one bad
+  // value used to reject the whole row, so coerce or drop each field.
+  const num = (v: unknown): number | null => {
+    if (typeof v === "number") return Number.isFinite(v) ? v : null;
+    if (typeof v !== "string" || !v.trim()) return null;
+    const n = parseFloat(v.replace(",", "."));
+    return Number.isFinite(n) ? n : null;
+  };
+  const [hrv, hrv_rmssd, readiness, mindfulness_minutes, sleep_hours, sleep_score, weight, shin_pain, waist_cm, pns_index, sns_index, stress_index, kubios_readiness, mean_hr, body_fat_pct, steps, active_calories, resting_hr, vo2_max] =
+    ["hrv", "hrv_rmssd", "readiness", "mindfulness_minutes", "sleep_hours", "sleep_score", "weight", "shin_pain", "waist_cm", "pns_index", "sns_index", "stress_index", "kubios_readiness", "mean_hr", "body_fat_pct", "steps", "active_calories", "resting_hr", "vo2_max"].map((k) => num(body[k]));
 
   if (!date) {
     return Response.json({ error: "date is required" }, { status: 400 });
