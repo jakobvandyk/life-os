@@ -27,6 +27,7 @@ export const SESSIONS: Record<string, SessionType> = {
       { id: 'oh-press', name: 'OH KB Press', unit: 'kg/ea', sets: 2, reps: 8, type: 'compound' },
       { id: 'lat-pull', name: 'Lat Pulldown', unit: 'kg', sets: 2, reps: 8, type: 'compound' },
       { id: 'inc-fly', name: 'Inc DB Fly', unit: 'kg', sets: 2, reps: 15, type: 'iso' },
+      { id: 'lat-raise-s', name: 'Lateral Raise', unit: 'kg/ea', sets: 2, reps: 15, type: 'iso' },
       { id: 'cable-crunch-s', name: 'Cable Crunch', unit: 'kg', sets: 2, reps: 20, type: 'iso' },
     ]
   },
@@ -54,6 +55,7 @@ export const SESSIONS: Record<string, SessionType> = {
       { id: 'lat-pull-v', name: 'Cable Lat Pulldown', unit: 'kg', sets: 2, reps: 12, type: 'compound' },
       { id: 'ez-jm', name: 'EZ JM Press', unit: 'kg', sets: 2, reps: 12, type: 'iso' },
       { id: 'ez-curl', name: 'EZ Curl', unit: 'kg', sets: 2, reps: 12, type: 'iso' },
+      { id: 'lat-raise-v', name: 'Lateral Raise', unit: 'kg/ea', sets: 2, reps: 15, type: 'iso' },
       { id: 'cable-crunch-v', name: 'Cable Crunch', unit: 'kg', sets: 2, reps: 25, type: 'iso' },
     ]
   },
